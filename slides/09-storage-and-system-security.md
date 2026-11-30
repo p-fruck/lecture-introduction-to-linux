@@ -498,6 +498,7 @@ sudo mount /dev/mapper/lab /mnt
 
 1. Find the UUID with `sudo blkid disk.img`
 2. Write a matching `crypttab` entry (do **not** install it)
+3. Clean up: `umount`, `cryptsetup close lab`, `rm disk.img`
 
 <!-- column: 1 -->
 
@@ -512,9 +513,12 @@ echo v2 | sudo tee /mnt/data/file
 
 1. Compare `/mnt/data/file` and `/mnt/snap1/file`
 2. Delete the snapshot
-3. Clean up: `umount`, `cryptsetup close lab`, `rm disk.img`
 
 <!-- reset_layout -->
+
+## Periodic snaphosts
+
+Install `snapper` via `dnf` and configure periodic snapshots of your home volume: https://en.opensuse.org/openSUSE:Snapper_Tutorial#Adding_/home_To_Snapper
 
 <!-- end_slide -->
 
